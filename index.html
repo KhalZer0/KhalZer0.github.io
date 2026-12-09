@@ -3,593 +3,144 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jad Berrada · Khal Zero</title>
-<meta name="claude:search" content="Personal portfolio of a senior mobile F2P game designer, in a dark charcoal and red style with pixel labels. Visitors browse case studies of casual mobile games with store screenshots and key metrics, a wall of 30+ game icons, a head-tracked 3D window prototype, earlier VR and jam projects, and contact links. A game designer showcase, resume site and creative portfolio.">
-<link rel="artifact-thumbnail" href="images/local/tricky-tracks/store-panorama.jpg">
-<meta name="description" content="Jad Berrada, senior game designer, mobile F2P. New and live casual games, monetization, live ops, and fast prototyping with AI agents.">
-<meta name="theme-color" content="#161514">
+<title>jadBgames · Jad Berrada, Senior Game Designer</title>
+<meta name="description" content="Jad Berrada, senior game designer, mobile F2P: new and live casual games, monetization, live ops, prototyping with AI agents.">
+<meta name="theme-color" content="#050505">
+<meta name="claude:search" content="Portfolio site of a senior mobile game designer, black-on-black textured style with serif titles and paper-white sections. Visitors watch looping gameplay of casual mobile games, browse services and work pages, and find contact links. A game designer showcase and resume site.">
+<link rel="artifact-thumbnail" href="images/hero/tricky-tracks.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Silkscreen&display=swap">
-<style>
-/* Layout: dark "khal" brand, real game visuals first, proof strip, 3 outcome-led cases, wall of 30+ games, lab, earlier work */
-:root {
-  --bg: #161514;
-  --panel: #1F1E1C;
-  --raise: #292725;
-  --line: #36332F;
-  --ink: #EDEAE4;
-  --bone: #E1DFDB;
-  --muted: #A39E95;
-  --red: #E4473E;
-  --red-ink: #160806;
-  --red-soft: #3A1A17;
-  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-pixel: "Silkscreen", ui-monospace, "SF Mono", Menlo, monospace;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
-img, video { max-width: 100%; display: block; }
-[hidden] { display: none !important; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 6px; }
-.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.02; text-wrap: balance; font-stretch: 112%; }
-h2 { font-size: clamp(32px, 5vw, 58px); font-weight: 850; letter-spacing: -0.02em; }
-h3 { font-size: 22px; font-weight: 750; letter-spacing: -0.01em; line-height: 1.15; }
-p { margin: 0; }
-.px { font-family: var(--f-pixel); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
-.red { color: var(--red); }
-.muted { color: var(--muted); }
-.num { font-variant-numeric: tabular-nums; }
-
-/* Nav */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
-nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(22, 21, 20, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-.logo { text-decoration: none; display: flex; align-items: baseline; gap: 10px; }
-.logo b { font-family: var(--f-pixel); font-weight: 400; font-size: 18px; letter-spacing: .04em; }
-.logo b span { color: var(--red); }
-.logo small { color: var(--muted); font-size: 13px; }
-.links { display: flex; gap: 22px; align-items: center; font-size: 15px; }
-.links a { text-decoration: none; color: var(--muted); }
-.links a:hover { color: var(--ink); }
-.links a.cv { color: var(--red-ink); background: var(--red); font-weight: 700; padding: 6px 14px; border-radius: 999px; }
-
-/* Buttons */
-.btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 700 15px var(--f-body); padding: 12px 20px; border-radius: 999px; border: 1.5px solid var(--line); color: var(--ink); background: transparent; cursor: pointer; }
-.btn:hover { border-color: var(--bone); }
-.btn.primary { background: var(--red); border-color: var(--red); color: var(--red-ink); }
-.btn.small { padding: 7px 14px; font-size: 13px; }
-
-/* Hero */
-.hero .wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; padding-block: 56px 48px; }
-.hero h1 { font-size: clamp(42px, 6.6vw, 92px); font-weight: 900; letter-spacing: -0.035em; margin-top: 18px; }
-.hero h1 em { font-style: normal; color: var(--red); }
-.hero .lead { font-size: 19px; color: var(--muted); max-width: 36em; margin-top: 22px; }
-.hero .lead strong { color: var(--ink); font-weight: 600; }
-.ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-.hero { overflow-x: clip; }
-.hero .wrap { grid-template-columns: 1fr; gap: 0; padding-block: 44px 72px; }
-.hero-text { display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px 56px; align-items: end; }
-.hero-text .px { grid-column: 1 / -1; }
-.hero h1 { font-size: clamp(40px, 5.4vw, 72px); margin-top: 0; }
-.hero-side .lead { margin-top: 0; font-size: 17px; }
-.hero-side .ctas { margin-top: 22px; }
-.screens { list-style: none; max-width: 1040px; margin: 40px auto 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(12px, 2.2vw, 28px); align-items: start; }
-.screens li, .screens figure { margin: 0; }
-.screens li:nth-child(1), .screens li:nth-child(5) { margin-top: 28px; }
-.screens li:nth-child(2), .screens li:nth-child(4) { margin-top: 12px; }
-.screen { position: relative; aspect-ratio: 360 / 780; border-radius: 30px; padding: 7px; background: #050505; border: 1px solid var(--line); box-shadow: 0 50px 80px -40px rgba(0,0,0,.9); }
-.screen video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 23px; background: #0B0B0A; }
-.screens li:nth-child(3) .screen { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 50px 90px -40px rgba(228,71,62,.35); }
-.screens figcaption { margin-top: 14px; display: flex; flex-direction: column; gap: 4px; }
-.screens figcaption span { font-weight: 700; font-size: 14px; color: var(--ink); }
-.screens figcaption b { font-family: var(--f-pixel); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--red); font-weight: 400; }
-
-/* Proof strip */
-.proof { border-block: 1px solid var(--line); background: var(--panel); }
-.proof .wrap { padding-block: 26px; display: flex; flex-direction: column; gap: 18px; }
-.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
-.stat b { display: block; font: 900 34px/1 var(--f-display); font-stretch: 115%; letter-spacing: -0.02em; }
-.stat span { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
-.studios { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; font-size: 15px; color: var(--bone); border-top: 1px solid var(--line); padding-top: 16px; }
-.studios .px { color: var(--muted); }
-
-/* Sections */
-section { padding-block: 88px; }
-.head { display: flex; flex-direction: column; gap: 14px; margin-bottom: 44px; max-width: 46em; }
-.head p { color: var(--muted); font-size: 17px; }
-.alt { background: var(--panel); border-block: 1px solid var(--line); }
-
-/* Case blocks */
-.case { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: start; padding-block: 56px; border-top: 1px solid var(--line); }
-.case:first-of-type { border-top: 0; padding-top: 0; }
-.case.flip .case-text { order: 2; }
-.case-text { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
-.game-id { display: flex; align-items: center; gap: 14px; }
-.game-id img { width: 56px; height: 56px; border-radius: 14px; object-fit: cover; }
-.game-id .px { color: var(--muted); display: block; margin-top: 4px; }
-.game-id strong { font-size: 18px; }
-.case h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 850; font-stretch: 110%; }
-.meta { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 14px; margin: 0; font-size: 14px; }
-.meta dt { color: var(--muted); }
-.meta dd { margin: 0; }
-.case ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; color: var(--bone); }
-.case li::marker { color: var(--red); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { border: 1px solid var(--line); background: var(--raise); border-radius: 10px; padding: 6px 12px; font-size: 14px; }
-.chip b { color: var(--red); font-weight: 800; }
-.chip.nda { color: var(--muted); }
-.case-links { display: flex; gap: 8px; flex-wrap: wrap; }
-.media { display: grid; gap: 14px; min-width: 0; }
-.media .wide { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: var(--raise); }
-.media .wide img, .media .wide video { width: 100%; height: auto; }
-.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.phones img { width: 100%; aspect-ratio: 738 / 1600; object-fit: cover; border-radius: 18px; border: 1px solid var(--line); background: var(--raise); }
-figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
-
-/* More games */
-.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
-.more article { background: var(--raise); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
-.more .shot { aspect-ratio: 4 / 3; overflow: hidden; }
-.more .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.more .body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.more .body p { color: var(--muted); font-size: 15px; }
-
-/* Wall of games */
-.cats { display: flex; flex-direction: column; gap: 32px; }
-.cat h3 { font-size: 16px; font-family: var(--f-pixel); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; gap: 10px; align-items: baseline; }
-.cat h3 span { color: var(--red); }
-.icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 14px; }
-.icons figure { margin: 0; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; }
-.icons img { width: 100%; aspect-ratio: 1; border-radius: 22%; object-fit: cover; background: var(--raise); transition: transform .2s ease; }
-.icons figure:hover img { transform: translateY(-3px) rotate(-3deg); }
-.icons figcaption { margin: 0; font-size: 12px; color: var(--bone); line-height: 1.3; }
-
-/* Expertise */
-.skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.skills article { padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
-.skills .px { color: var(--red); }
-.skills p { color: var(--muted); font-size: 15px; }
-.skills .proofline { color: var(--bone); font-size: 14px; margin-top: auto; padding-top: 6px; }
-
-/* Lab */
-.lab { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
-.window { position: relative; aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: #FFE2D2; perspective: 600px; }
-.room { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .25s ease-out; }
-.wall { position: absolute; background-size: 28px 28px; }
-.w-back { inset: 22%; background-color: #FFD9C4; background-image: linear-gradient(#ffffff80 1.5px, transparent 1.5px), linear-gradient(90deg, #ffffff80 1.5px, transparent 1.5px); }
-.w-floor { left: 0; right: 0; bottom: 0; height: 22%; background: linear-gradient(to top, #9FE3C8, #BDEFD9); clip-path: polygon(0 100%, 100% 100%, 78% 0, 22% 0); }
-.w-ceil { left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(#A9D8FF, #CBE7FF); clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%); }
-.w-left { top: 0; bottom: 0; left: 0; width: 22%; background: linear-gradient(90deg, #C7B6F5, #DCD0FA); clip-path: polygon(0 0, 100% 22%, 100% 78%, 0 100%); }
-.w-right { top: 0; bottom: 0; right: 0; width: 22%; background: linear-gradient(270deg, #C7B6F5, #DCD0FA); clip-path: polygon(0 22%, 100% 0, 100% 100%, 0 78%); }
-.ball { position: absolute; border-radius: 50%; box-shadow: inset -8px -10px 0 rgba(0,0,0,.12); }
-.b1 { width: 15%; aspect-ratio: 1; left: 30%; top: 34%; background: #FF7A9A; }
-.b2 { width: 10%; aspect-ratio: 1; left: 58%; top: 28%; background: #FFD24A; }
-.b3 { width: 20%; aspect-ratio: 1; left: 60%; top: 52%; background: #5CC8FF; }
-.star { position: absolute; left: 14%; top: 64%; width: 9%; aspect-ratio: 1; background: #FFC93C; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
-.lab-badge { position: absolute; left: 14px; bottom: 14px; background: rgba(22,21,20,.82); color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: 12px; }
-.lab-text { display: flex; flex-direction: column; gap: 18px; }
-.lab-text p { color: var(--muted); }
-.lab-text p strong { color: var(--ink); font-weight: 600; }
-.steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: s; }
-.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; align-items: start; font-size: 15px; color: var(--bone); }
-.steps li::before { counter-increment: s; content: counter(s); font-family: var(--f-pixel); color: var(--red); border: 1px solid var(--line); border-radius: 8px; height: 28px; display: grid; place-items: center; font-size: 12px; }
-
-/* Earlier work */
-.earlier { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.earlier a { text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
-.earlier .cover { aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--raise); }
-.earlier .cover img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease; }
-.earlier a:hover .cover img { transform: scale(1.04); }
-.earlier strong { font-size: 16px; }
-.earlier span { font-size: 13px; color: var(--muted); line-height: 1.4; }
-.group-title { margin: 40px 0 16px; color: var(--muted); }
-.group-title:first-child { margin-top: 0; }
-
-/* About */
-.about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; }
-.about .bio { display: flex; flex-direction: column; gap: 16px; }
-.about .bio p { color: var(--muted); font-size: 17px; }
-.about .bio p strong { color: var(--ink); font-weight: 600; }
-.timeline { margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 18px; }
-.timeline li { padding-left: 18px; position: relative; display: flex; flex-direction: column; gap: 2px; }
-.timeline li::before { content: ""; position: absolute; left: -7px; top: 7px; width: 12px; height: 12px; border-radius: 3px; background: var(--bg); border: 2px solid var(--line); }
-.timeline li.now::before { background: var(--red); border-color: var(--red); }
-.timeline .px { color: var(--muted); }
-.timeline span { font-size: 14px; color: var(--muted); }
-
-/* Contact */
-.contact { text-align: left; }
-.contact h2 { font-size: clamp(40px, 7vw, 96px); font-weight: 900; letter-spacing: -0.03em; }
-.contact-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 30px; }
-.mail { display: inline-flex; gap: 10px; align-items: center; border: 1.5px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 18px; }
-.mail span { font-size: 16px; user-select: all; overflow-wrap: anywhere; }
-footer .wrap { padding-block: 26px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-
-@media (max-width: 1000px) {
-  .hero .wrap, .hero-text, .case, .lab, .about { grid-template-columns: 1fr; }
-  .case.flip .case-text { order: 0; }
-  .screens li:nth-child(1), .screens li:nth-child(5) { margin-top: 32px; }
-  .screens li:nth-child(2), .screens li:nth-child(4) { margin-top: 14px; }
-  .screen { border-radius: 22px; padding: 5px; } .screen video { border-radius: 17px; }
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .more { grid-template-columns: 1fr 1fr; }
-  .skills { grid-template-columns: 1fr 1fr; }
-  .earlier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .links a:not(.cv) { display: none; }
-  .logo small { display: none; }
-  .screens { display: flex; gap: 12px; margin: 44px calc(-1 * 18px) 0; padding: 0 18px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .screens::-webkit-scrollbar { display: none; }
-  .screens li { flex: 0 0 42%; scroll-snap-align: center; margin-top: 0 !important; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more, .skills { grid-template-columns: 1fr; }
-  .phones { gap: 8px; }
-  section { padding-block: 64px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  * { transition: none !important; }
-}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-
-<nav aria-label="Main">
+<header class="top">
   <div class="wrap">
-    <a class="logo" href="#top"><b>KHAL<span>/</span>0</b><small>Jad Berrada</small></a>
-    <div class="links">
-      <a href="#work">Work</a>
-      <a href="#games">Games</a>
-      <a href="#lab">Lab</a>
-      <a href="#about">About</a>
-      <a class="cv" href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV</a>
-    </div>
+    <a class="brand" href="index.html" aria-label="jadBgames, home">jad<b>B</b>games</a>
+    <ul class="menu">
+      <li><a href="index.html" aria-current="page">Home</a></li>
+      <li class="has-sub"><a href="services/index.html">Services</a><ul class="sub"><li><a href="services/game-level-design/index.html">Game & Level Design</a></li><li><a href="services/system-economy-design/index.html">System & Economy Design</a></li><li><a href="services/ui-ux-design/index.html">UI & UX Design</a></li></ul></li>
+      <li class="has-sub"><a href="work/index.html">Work</a><ul class="sub"><li><a href="work/casual-games/index.html">Casual Games</a></li><li><a href="work/vr/index.html">Virtual Reality</a></li><li><a href="work/advergame/index.html">Advergames</a></li><li><a href="work/personal-projects/index.html">Personal Projects</a></li></ul></li>
+      <li><a href="contact/index.html">Contact</a></li>
+      <li class="cv"><a href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+    <details class="mnav"><summary>Menu</summary><nav aria-label="Mobile">
+      <a href="index.html">Home</a>
+      <a href="services/index.html">Services</a>
+      <a class="indent" href="services/game-level-design/index.html">Game & Level Design</a>
+      <a class="indent" href="services/system-economy-design/index.html">System & Economy Design</a>
+      <a class="indent" href="services/ui-ux-design/index.html">UI & UX Design</a>
+      <a href="work/index.html">Work</a>
+      <a class="indent" href="work/casual-games/index.html">Casual Games</a>
+      <a class="indent" href="work/vr/index.html">Virtual Reality</a>
+      <a class="indent" href="work/advergame/index.html">Advergames</a>
+      <a class="indent" href="work/personal-projects/index.html">Personal Projects</a>
+      <a href="contact/index.html">Contact</a>
+      <a href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </nav></details>
   </div>
-</nav>
+</header>
+<main>
+<section class="hero">
+  <div>
+    <div class="boxed"><h1>Senior Game Designer<span>Specialized in Mobile Games</span></h1></div>
+    <p class="tags">Game Design · System Design · Economy Design · Level Design · UI/UX</p>
+  </div>
+  <a class="down" href="#playing" aria-label="Scroll down"></a>
+</section>
 
-<header class="hero" id="top">
+<section class="playing" id="playing">
   <div class="wrap">
-    <div class="hero-text">
-      <p class="px red">Senior Game Designer · Mobile F2P · Paris</p>
-      <h1>I design casual games players <em>keep</em> playing, and that <em>pay</em>.</h1>
-      <div class="hero-side">
-      <p class="lead">7 years in games, <strong>5 in mobile F2P</strong>, on new and live games at 52 Entertainment and MWM (published by Voodoo). <strong>Monetization first</strong>, backed by a finance and business school background. I prototype fast with <strong>my own AI agents</strong>.</p>
-      <div class="ctas">
-        <a class="btn primary" href="#work">See the work</a>
-        <a class="btn" href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">Download CV</a>
-        <a class="btn" href="#contact">Contact</a>
-      </div>
-      </div>
-    </div>
+    <div class="head"><p class="eyebrow">Now playing</p><h2>Five of my games</h2></div>
     <ul class="screens" aria-label="Five of my games, playing">
       <li><figure>
-        <div class="screen"><video src="images/hero/mahjong.mp4" poster="images/hero/mahjong.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Mahjong Wonder gameplay: matching tiles on a sunset board"></video></div>
+        <div class="screen"><video data-play src="images/hero/mahjong.mp4" poster="images/hero/mahjong.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Mahjong Wonder gameplay: matching tiles on a sunset board"></video></div>
         <figcaption><span>Mahjong Wonder</span><b>Built + first live event</b></figcaption>
       </figure></li>
       <li><figure>
-        <div class="screen"><video src="images/hero/bubble-shooter.mp4" poster="images/hero/bubble-shooter.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Bubble Shooter Rainbow gameplay: aiming and popping colored bubbles"></video></div>
+        <div class="screen"><video data-play src="images/hero/bubble-shooter.mp4" poster="images/hero/bubble-shooter.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Bubble Shooter Rainbow gameplay: aiming and popping colored bubbles"></video></div>
         <figcaption><span>Bubble Shooter Rainbow</span><b>+30% revenue</b></figcaption>
       </figure></li>
       <li><figure>
-        <div class="screen"><video src="images/hero/tricky-tracks.mp4" poster="images/hero/tricky-tracks.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Tricky Tracks gameplay: drawing roads to take cabs home"></video></div>
+        <div class="screen"><video data-play src="images/hero/tricky-tracks.mp4" poster="images/hero/tricky-tracks.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Tricky Tracks gameplay: drawing roads so the cabs get home"></video></div>
         <figcaption><span>Tricky Tracks</span><b>348 levels</b></figcaption>
       </figure></li>
       <li><figure>
-        <div class="screen"><video src="images/hero/word-search.mp4" poster="images/hero/word-search.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Word Search Quest levels: finding themed words in a letter grid"></video></div>
+        <div class="screen"><video data-play src="images/hero/word-search.mp4" poster="images/hero/word-search.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Word Search Quest gameplay: finding words in a letter grid"></video></div>
         <figcaption><span>Word Search Quest</span><b>Live monetization</b></figcaption>
       </figure></li>
       <li><figure>
-        <div class="screen"><video src="images/hero/merge-royale.mp4" poster="images/hero/merge-royale.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Merge Royale gameplay: merge tower defense on a green island"></video></div>
+        <div class="screen"><video data-play src="images/hero/merge-royale.mp4" poster="images/hero/merge-royale.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Merge Royale gameplay: merge tower defense on a green island"></video></div>
         <figcaption><span>Merge Royale</span><b>D1 53%</b></figcaption>
       </figure></li>
     </ul>
   </div>
-</header>
+</section>
 
-<div class="proof" aria-label="In short">
-  <div class="wrap">
+<section class="split light">
+  <div class="txt">
+    <h2>Double proficiency in design and business</h2>
+    <p class="lead">Game/Level Design · System Design · Economy Design · UI/UX</p>
+    <p>I design the fun and the business model together: monetization, live ops, new games.</p>
+    <a class="btn fill block" href="services/index.html">Check Services</a>
+  </div>
+  <div class="pic"><img src="images/brand/desk.jpg" alt="Black and white illustration: a designer at a desk with two screens of game systems" loading="lazy"></div>
+</section>
+
+<section class="split rev dark">
+  <div class="txt">
+    <h2>Over 30 projects delivered</h2>
+    <p class="lead">Casual Games · VR Experiences · Advergames</p>
     <div class="stats">
-      <div class="stat"><b class="num">+30%</b><span>revenue on Bubble Shooter Rainbow</span></div>
-      <div class="stat"><b class="num">+20%</b><span>portfolio revenue from live updates</span></div>
-      <div class="stat"><b class="num">53%</b><span>D1 retention on Merge Royale</span></div>
-      <div class="stat"><b class="num">+30%</b><span>LTV from an A/B-tested difficulty layer</span></div>
-      <div class="stat"><b class="num">348</b><span>levels shipped, all solver-verified</span></div>
-      <div class="stat"><b class="num">30+</b><span>mobile games delivered</span></div>
+      <div class="stat"><b>+30%</b><span>revenue on Bubble Shooter Rainbow</span></div>
+      <div class="stat"><b>53%</b><span>D1 retention on Merge Royale</span></div>
+      <div class="stat"><b>+20%</b><span>portfolio revenue from live updates</span></div>
+      <div class="stat"><b>348</b><span>levels shipped on Tricky Tracks</span></div>
     </div>
-    <div class="studios"><span class="px">Worked with</span><span>52 Entertainment</span><span>MWM</span><span>Voodoo (publisher)</span><span>Homa Games</span><span>Persistant Studios</span></div>
+    <a class="btn fill block" href="work/index.html">Check Portfolio</a>
   </div>
-</div>
+  <div class="pic"><img src="images/brand/devices.jpg" alt="Black and white illustration: phone, game designer screen and VR headset" loading="lazy"></div>
+</section>
 
-<section id="work">
+<section class="split light">
+  <div class="txt">
+    <h2>About me</h2>
+    <p>Companies I worked for: 52 Entertainment · MWM · Homa Games · Persistant Studios.</p>
+    <p>Double proficiency in design and business: Master's in Creative Industries Management and Master's in Interactive Design.</p>
+    <div class="stack">
+      <a class="btn fill block" href="contact/index.html">More to know</a>
+      <a class="btn block" href="mailto:jadberrada8@gmail.com?subject=Meeting">Book a meeting</a>
+    </div>
+  </div>
+  <div class="pic"><img src="images/brand/meeting.jpg" alt="Black and white illustration: a presenter in front of a team in a meeting room" loading="lazy"></div>
+</section>
+
+<section class="logos" aria-label="Studios and clients">
   <div class="wrap">
-    <div class="head">
-      <p class="px red">Selected work</p>
-      <h2>Three games, three problems solved</h2>
-      <p>What I owned, with whom, and what changed. Some KPIs stay under NDA: I show them as relative changes.</p>
-    </div>
-
-    <article class="case">
-      <div class="case-text">
-        <div class="game-id"><img src="images/local/tricky-tracks/icon.png" alt="" width="56" height="56"><div><strong>Tricky Tracks</strong><span class="px">Rail puzzle · iOS &amp; Android · 2026</span></div></div>
-        <h3>A 348-level puzzle game, shipped with one developer and AI agents</h3>
-        <dl class="meta">
-          <dt>My role</dt><dd>Product Owner, game design, art direction</dd>
-          <dt>Team</dt><dd>1 Unity developer + my custom AI agents (Unity, Blender)</dd>
-          <dt>Studio</dt><dd>52 Entertainment</dd>
-        </dl>
-        <ul>
-          <li>6 worlds, each with its own mechanic, and 348 levels verified as optimal by a solver.</li>
-          <li>A New York-inspired, city-building world map and the onboarding flow.</li>
-          <li>Monetized with a No-Ads IAP and rewarded-video life refills.</li>
-          <li>Art direction with AI: skins, painted obstacles, day/night themes, a 3D diorama in Blender, and the UA creatives (videos, AppLovin end cards).</li>
-        </ul>
-        <div class="chips"><span class="chip"><b>6</b> worlds</span><span class="chip"><b>348</b> levels</span><span class="chip"><b>1</b> developer</span><span class="chip nda">KPIs under NDA</span></div>
-        <div class="case-links"><a class="btn small" href="https://apps.apple.com/us/app/tricky-tracks/id6810664770" target="_blank" rel="noopener">App Store</a><a class="btn small" href="https://play.google.com/store/apps/details?id=com.loop.railconnect" target="_blank" rel="noopener">Google Play</a></div>
-      </div>
-      <div class="media">
-        <figure class="wide" style="margin:0"><img src="images/local/tricky-tracks/store-panorama.jpg" alt="Tricky Tracks store screenshots: draw your road, explore New York, 6 neighborhoods, pick up passengers, ride into the night" width="1600" height="693" loading="lazy"></figure>
-        <figure style="margin:0">
-          <div class="wide"><video src="images/local/tricky-tracks/video-diorama-six-worlds.mp4" poster="images/local/tricky-tracks/diorama-six-worlds.jpg" autoplay muted loop playsinline preload="metadata" width="1600" height="1000"></video></div>
-          <figcaption>The six worlds as a Blender diorama, made with my AI agent pipeline (early world names).</figcaption>
-        </figure>
-      </div>
-    </article>
-
-    <article class="case flip">
-      <div class="case-text">
-        <div class="game-id"><img src="images/games/bubble-shooter-rainbow/icon.jpg" alt="" width="56" height="56"><div><strong>Bubble Shooter Rainbow</strong><span class="px">Casual puzzle · Live game · 2025–now</span></div></div>
-        <h3>+30% revenue on a live game, one monetization update at a time</h3>
-        <dl class="meta">
-          <dt>My role</dt><dd>Product Owner, game design</dd>
-          <dt>Goal</dt><dd>Grow revenue on a live game without breaking its players' habits</dd>
-          <dt>Studio</dt><dd>52 Entertainment (Blackout Lab)</dd>
-        </dl>
-        <ul>
-          <li>Successive monetization updates pushed rewarded-video usage up 70% on Android and 200% on iOS.</li>
-          <li>Designed a dynamic difficulty adjustment (DDA) system fed by player segments (churn, rewarded-video usage) that raises booster purchases on levels tagged hard.</li>
-          <li>Now designing the game's live events.</li>
-        </ul>
-        <div class="chips"><span class="chip"><b>+30%</b> revenue</span><span class="chip"><b>+70%</b> RV usage Android</span><span class="chip"><b>+200%</b> RV usage iOS</span></div>
-        <div class="case-links"><a class="btn small" href="https://play.google.com/store/apps/details?id=com.blackout.bubble" target="_blank" rel="noopener">Google Play</a><a class="btn small" href="https://apps.apple.com/us/app/bubble-shooter-rainbow/id1504361627" target="_blank" rel="noopener">App Store</a></div>
-      </div>
-      <div class="media">
-        <div class="phones">
-          <img src="images/games/bubble-shooter-rainbow/shot-1.jpg" alt="Bubble Shooter Rainbow level with boosters" width="738" height="1600" loading="lazy">
-          <img src="images/games/bubble-shooter-rainbow/shot-2.jpg" alt="Bubble Shooter Rainbow screen" width="738" height="1600" loading="lazy">
-          <img src="images/games/bubble-shooter-rainbow/shot-3.jpg" alt="Bubble Shooter Rainbow screen" width="738" height="1600" loading="lazy">
-        </div>
-      </div>
-    </article>
-
-    <article class="case">
-      <div class="case-text">
-        <div class="game-id"><img src="images/games/merge-royale/icon.jpg" alt="" width="56" height="56"><div><strong>Merge Royale</strong><span class="px">Merge tower defense · Voodoo · 2022–23</span></div></div>
-        <h3>D1 53% and +30% LTV on a Voodoo-published merge game</h3>
-        <dl class="meta">
-          <dt>My role</dt><dd>Game &amp; economy design, specs and balancing up to v1.5</dd>
-          <dt>Studio</dt><dd>MWM, published by Voodoo</dd>
-        </dl>
-        <ul>
-          <li>A power-rating system for 29 unit types, with automatic difficulty balancing that cut QA time.</li>
-          <li>An A/B-tested difficulty layer that lifted LTV by 30%.</li>
-          <li>The chest and card progression (collection, upgrades) driving IAP and rewarded video.</li>
-          <li>UX fixes found in player data: win rate, churn, most-used units.</li>
-        </ul>
-        <div class="chips"><span class="chip">D1 <b>53%</b></span><span class="chip">LTV <b>+30%</b></span><span class="chip">CPI <b>1.47</b></span><span class="chip">Playtime D0 <b>36 min</b> · D3 <b>96 min</b></span></div>
-      </div>
-      <div class="media">
-        <div class="phones">
-          <img src="images/games/merge-royale/shot-1.jpg" alt="Merge Royale wave 2 of 8 with merged units" width="738" height="1600" loading="lazy">
-          <img src="images/games/merge-royale/shot-2.jpg" alt="Merge Royale screen" width="738" height="1600" loading="lazy">
-          <img src="images/games/merge-royale/shot-3.jpg" alt="Merge Royale screen" width="738" height="1600" loading="lazy">
-        </div>
-      </div>
-    </article>
+    <ul>
+      <li class="word">52 Entertainment</li>
+      <li><img src="images/brand/logos/wagram.png" alt="Wagram Music" loading="lazy" height="64"></li>
+      <li><img src="images/brand/logos/persistant.png" alt="Persistant Studios" loading="lazy" height="64"></li>
+      <li><img src="images/brand/logos/digital-human.png" alt="Digital & Human" loading="lazy" height="64"></li>
+      <li><img src="images/brand/logos/mwm.png" alt="MWM" loading="lazy" height="64"></li>
+      <li><img src="images/brand/logos/acrab.png" alt="Acrab Studio" loading="lazy" height="64"></li>
+      <li><img src="images/brand/logos/wesave.png" alt="WeSave" loading="lazy" height="64"></li>
+    </ul>
   </div>
 </section>
-
-<section class="alt" id="more">
+</main>
+<footer class="foot">
   <div class="wrap">
-    <div class="head">
-      <p class="px red">Also at 52 Entertainment</p>
-      <h2>Live and new casual games</h2>
-      <p>I own specs, roadmaps and delivery across the studio's casual portfolio. Live updates on these games lifted portfolio revenue by 20%.</p>
-    </div>
-    <div class="more">
-      <article>
-        <div class="shot"><img src="images/local/mahjong-wonder/ua-grandma-storyboard.jpg" alt="Mahjong Wonder painted UA storyboard" width="1296" height="768" loading="lazy"></div>
-        <div class="body"><h3>Mahjong Wonder</h3><p>Built the game and its first live event, and worked on market fit with the UA and Creative teams (ROAS, LTV/CPI).</p></div>
-      </article>
-      <article>
-        <div class="shot"><img src="images/games/word-search-quest/shot-1.jpg" alt="Word Search Quest screen" width="738" height="1600" loading="lazy"></div>
-        <div class="body"><h3>Word Search Quest</h3><p>Monetization, progression and difficulty updates on a live word game.</p></div>
-      </article>
-      <article>
-        <div class="shot"><img src="images/games/dominoes/shot-1.jpg" alt="Dominoes Classic Edition screen" width="738" height="1600" loading="lazy"></div>
-        <div class="body"><h3>Dominoes</h3><p>Live updates on boosters, rewarded video and difficulty. I also designed a subscription model and an ad capping model (eCPM, retention, playtime).</p></div>
-      </article>
-    </div>
+    <ul>
+      <li><a href="https://www.malt.fr/profile/jadberrada" target="_blank" rel="noopener">Malt</a></li>
+      <li><a href="mailto:jadberrada8@gmail.com">jadberrada8@gmail.com</a></li>
+      <li><a href="tel:+33611782100">(+33) 6 11 78 21 00</a></li>
+      <li><a href="https://www.linkedin.com/in/jad-b-b7395213b/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://khal-zero.itch.io/" target="_blank" rel="noopener">Itch</a></li>
+    </ul>
+    <small>© 2026 Jad Berrada · jadBgames. Store visuals belong to their studios and publishers.</small>
   </div>
-</section>
-
-<section id="games">
-  <div class="wrap">
-    <div class="head">
-      <p class="px red">30+ games delivered</p>
-      <h2>Casual, hybrid-casual, hypercasual</h2>
-      <p>Games I designed or worked on at MWM, Homa Games and 52 Entertainment, from v0.0 prototypes to live titles.</p>
-    </div>
-    <div class="cats" id="wall"></div>
-  </div>
-</section>
-
-<section class="alt" id="expertise">
-  <div class="wrap">
-    <div class="head">
-      <p class="px red">What I bring</p>
-      <h2>Fun and revenue, designed together</h2>
-    </div>
-    <div class="skills">
-      <article><p class="px">Monetization &amp; live ops</p><h3>Offers, ads and updates that pay</h3><p>IAP offers and starter packs, rewarded video, subscription and ad capping models, KPI and A/B analysis with Data.</p><p class="proofline">+20% portfolio revenue · +30% on BSR</p></article>
-      <article><p class="px">Game &amp; level design</p><h3>Mechanics and levels that teach</h3><p>Core loops, onboarding, worlds with their own mechanic, level curves checked by a solver.</p><p class="proofline">348 levels in 6 worlds on Tricky Tracks</p></article>
-      <article><p class="px">Systems &amp; economy</p><h3>Balancing that scales</h3><p>Automated balancing sheets, power ratings, chest and card progression, dynamic difficulty by segment.</p><p class="proofline">29 unit types balanced on Merge Royale</p></article>
-      <article><p class="px">New games</p><h3>From trend to v0.0 to launch</h3><p>Concepts from hybrid-casual trends, specs and UI flows in Figma, market fit with UA and Creative (ROAS, LTV/CPI).</p><p class="proofline">Merge Royale, Boxing Fighters, Tricky Tracks</p></article>
-      <article><p class="px">AI prototyping</p><h3>My own agents, plugged into the engine</h3><p>Custom agents and reusable automations (Claude Code, MCP) linked to Unity and Blender to prototype and produce faster.</p><p class="proofline">A full game shipped with 1 developer</p></article>
-      <article><p class="px">Team</p><h3>Hiring and growing designers</h3><p>Led 5 hires (profiles, interviews, technical tests), trained interns and apprentices, managed an external studio in Morocco.</p><p class="proofline">1 apprentice hired full-time</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="lab">
-  <div class="wrap lab">
-    <a class="window" href="lab/fenetre/" aria-label="Open the Window prototype" id="window-preview">
-      <div class="room" id="room">
-        <div class="wall w-back"></div>
-        <div class="wall w-ceil"></div>
-        <div class="wall w-floor"></div>
-        <div class="wall w-left"></div>
-        <div class="wall w-right"></div>
-        <span class="ball b1"></span><span class="ball b2"></span><span class="ball b3"></span><span class="star"></span>
-      </div>
-      <span class="lab-badge">Move your mouse over the window</span>
-    </a>
-    <div class="lab-text">
-      <p class="px red">Lab · Prototype</p>
-      <h2>Window: a toy box you look into</h2>
-      <p>Your screen becomes a window onto a small casual world. <strong>Your webcam tracks your head with AI</strong>, on your device, and the 3D view follows you: lean to look behind things and find the 3 hidden stars.</p>
-      <ol class="steps">
-        <li>Head tracking with MediaPipe Face Landmarker, smoothed with a One Euro filter.</li>
-        <li>Off-axis projection in three.js (WebGL), the same idea as Johnny Lee's 2007 Wii demo.</li>
-        <li>Mouse or gyroscope fallback when the camera is off. Nothing is sent anywhere.</li>
-      </ol>
-      <div class="ctas" style="margin-top:6px"><a class="btn primary" href="lab/fenetre/">Open the Window</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="earlier">
-  <div class="wrap">
-    <div class="head">
-      <p class="px red">Before mobile</p>
-      <h2>VR, student games and jams</h2>
-      <p>Where I learned to design for space, for teams and for deadlines.</p>
-    </div>
-    <p class="px group-title">Educational VR · Persistant Studios (Digital and Human) · 2018–19</p>
-    <div class="earlier">
-      <div><div class="cover"><img src="images/projects/do-you-speak-vr/cover.jpg" alt="Do You Speak VR" width="1600" height="734" loading="lazy"></div><strong>Do You Speak VR</strong><span>Co-designed, specs and UI flows in Axure, UX tests with B2B clients (Orange, Auchan).</span></div>
-      <div><div class="cover"><img src="images/projects/meeting-simulator/cover.jpg" alt="Meeting Simulator" width="1600" height="921" loading="lazy"></div><strong>Meeting Simulator</strong><span>Educational VR game for corporate training.</span></div>
-    </div>
-    <p class="px group-title">Cnam-Enjmin student games · 2019–21</p>
-    <div class="earlier">
-      <a href="https://heur.itch.io/the-brittle-ones" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/the-brittle-ones/shot-1.jpg" alt="The Brittle Ones" width="1600" height="866" loading="lazy"></div><strong>The Brittle Ones</strong><span>Dodge-them-all in a brittle porcelain world. Unreal Engine 4, 11-person team.</span></a>
-      <a href="https://heur.itch.io/path-of-esthesia" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/path-of-esthesia/shot-1.jpg" alt="Path of Esthesia" width="1600" height="1000" loading="lazy"></div><strong>Path of Esthesia</strong><span>Survival with a sensory-hypersensitive heroine. Unity, 8-person team.</span></a>
-    </div>
-    <p class="px group-title">Game jams &amp; workshops</p>
-    <div class="earlier">
-      <a href="https://khal-zero.itch.io/furious-parry" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/furious-parry/shot-1.jpg" alt="Furious Parry" width="1600" height="900" loading="lazy"></div><strong>Furious Parry</strong><span>Unity, 10-person team. Producer.</span></a>
-      <a href="https://victorcouturieux.itch.io/vayh" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/vayh/shot-3.jpg" alt="VAYH" width="611" height="434" loading="lazy"></div><strong>VAYH</strong><span>Global Game Jam 2020, 5-person team.</span></a>
-      <a href="https://khal-zero.itch.io/like-a-sparkling-daylight" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/like-a-sparkling-daylight/cover.jpg" alt="Like a Sparkling Daylight" width="680" height="378" loading="lazy"></div><strong>Like a Sparkling Daylight</strong><span>Unity, 5-person team, 2019.</span></a>
-      <a href="https://heur.itch.io/la-saison-des-lilas" target="_blank" rel="noopener"><div class="cover"><img src="images/projects/la-saison-des-lilas/shot-1.jpg" alt="La Saison des Lilas" width="1600" height="900" loading="lazy"></div><strong>La Saison des Lilas</strong><span>Colorful side-scroller through four seasons. Unity.</span></a>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div class="bio">
-      <p class="px red">About</p>
-      <h2>Finance brain, game designer hands</h2>
-      <p>I studied <strong>finance</strong> at Panthéon-Sorbonne, <strong>management</strong> at Toulouse Business School, then <strong>game design</strong> at Cnam-Enjmin. That mix is why I design the fun and the business model at the same time.</p>
-      <p>Outside work: interactive art, <strong>music and DJing</strong>, drawing, football, dance and boxing. Khal Zero is the name I sign my personal projects with.</p>
-      <p><strong>Open to senior game design roles and freelance missions</strong> in mobile F2P: monetization, live ops, new games.</p>
-    </div>
-    <ol class="timeline">
-      <li class="now"><span class="px">2024 – now</span><strong>52 Entertainment · Senior Game Designer</strong><span>New &amp; live games</span></li>
-      <li><span class="px">2022 – 2023</span><strong>MWM · Game Designer</strong><span>New games, balancing, monetization</span></li>
-      <li><span class="px">2021</span><strong>Homa Games · Game Design Assistant</strong><span>Prototyping docs, monetization features</span></li>
-      <li><span class="px">2019 – 2021</span><strong>Cnam-Enjmin · Master's in Game Design</strong><span>Unity, Unreal Engine 4</span></li>
-      <li><span class="px">2018 – 2019</span><strong>Persistant Studios · Junior Product Owner, VR</strong><span>Two educational VR games</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="alt contact" id="contact">
-  <div class="wrap">
-    <p class="px red">Contact</p>
-    <h2 style="margin-top:14px">Got a game to launch<br>or to keep alive?</h2>
-    <div class="contact-row">
-      <span class="mail"><span id="mail">jadberrada8@gmail.com</span><button class="btn small primary" id="copy" type="button">Copy</button></span>
-      <a class="btn" href="https://www.linkedin.com/in/jad-b-b7395213b/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://www.malt.fr/profile/jadberrada" target="_blank" rel="noopener">Malt</a>
-      <a class="btn" href="https://khal-zero.itch.io/" target="_blank" rel="noopener">itch.io</a>
-      <a class="btn" href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    </div>
-  </div>
-</section>
-
-<footer><div class="wrap"><span>© 2026 Jad Berrada · Khal Zero</span><span>Store visuals belong to their studios and publishers.</span></div></footer>
-
-<script>
-  // Hero screens: play only when visible, never with reduced motion (posters stay).
-  (() => {
-    const vids = document.querySelectorAll('.screens video');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .25 });
-    vids.forEach((v, i) => { v.addEventListener('loadeddata', () => { try { v.currentTime = i * 1.3 % 8; } catch {} }, { once: true }); io.observe(v); });
-  })();
-
-(function () {
-  // Wall of games
-  var cats = [
-    { name: 'Casual', items: [['tricky-tracks','Tricky Tracks','games/tricky-tracks/icon.jpg'],['bubble-shooter-rainbow','Bubble Shooter Rainbow','games/bubble-shooter-rainbow/icon.jpg'],['merge-royale','Merge Royale','games/merge-royale/icon.jpg'],['mahjong-wonder','Mahjong Wonder','games/mahjong-wonder/icon.jpg'],['boxing-fighters','Boxing Fighters','games/boxing-fighters/icon.jpg'],['dominoes','Dominoes','games/dominoes/icon.jpg'],['barventure','Barventure!'],['epic-music-battle','Epic Music Battle'],['pet-fighters','Pet Fighters!'],['tiny-trains','Tiny Trains'],['cutter-master-3d','Cutter Master 3D'],['dual-smash','Dual Smash']] },
-    { name: 'Hybrid-casual', items: [['one-army-man','One Army Man'],['shoot-and-survive','Shoot & Survive'],['shoot-and-survive-pvp','Shoot and Survive PVP'],['robber-master','Robber Master'],['stack-your-blobs','Stack Your Blobs'],['puzzle-formation','Puzzle Formation'],['tactical-draw','Tactical Draw'],['dash-royale','Dash Royale!'],['metro-crowd','Metro Crowd']] },
-    { name: 'Hypercasual', items: [['gun-and-climb','Gun and Climb!!'],['free-shooter-rush-3d','Free Shooter Rush 3D'],['geo-boat-wars','Geo Boat Wars'],['miner-digger','Miner Digger'],['miner-raid','Miner Raid'],['rocket-infinity','Rocket Infinity'],['match-3-pusher','Match 3 Pusher!'],['snowman-rush','Snowman Rush!'],['fluffy-roll','Fluffy Roll'],['pool-run','Pool Run!'],['zombies-royale','Zombies Royale']] },
-    { name: 'Trivia & puzzle', items: [['word-search-quest','Word Search Quest','games/word-search-quest/icon.jpg'],['pixel-guesser','Pixel Guesser'],['semantword','Semantword'],['sudo-square','Sudo Square']] }
-  ];
-  var wall = document.getElementById('wall');
-  cats.forEach(function (c) {
-    var box = document.createElement('div'); box.className = 'cat';
-    var h = document.createElement('h3'); h.innerHTML = c.name + ' <span>' + c.items.length + '</span>'; box.appendChild(h);
-    var grid = document.createElement('div'); grid.className = 'icons';
-    c.items.forEach(function (it) {
-      var f = document.createElement('figure');
-      var img = document.createElement('img');
-      img.src = 'images/' + (it[2] || ('games/icons/' + it[0] + '.png'));
-      img.alt = it[1] + ' icon'; img.loading = 'lazy'; img.width = 96; img.height = 96;
-      var cap = document.createElement('figcaption'); cap.textContent = it[1];
-      f.appendChild(img); f.appendChild(cap); grid.appendChild(f);
-    });
-    box.appendChild(grid); wall.appendChild(box);
-  });
-
-  // Lab preview: fake head-coupled parallax with the pointer
-  var win = document.getElementById('window-preview'), room = document.getElementById('room');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && win && room) {
-    win.addEventListener('pointermove', function (e) {
-      var r = win.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      room.style.transform = 'rotateY(' + (x * 14) + 'deg) rotateX(' + (-y * 10) + 'deg) translateZ(20px)';
-    });
-    win.addEventListener('pointerleave', function () { room.style.transform = ''; });
-  }
-
-  // Copy email
-  var btn = document.getElementById('copy');
-  btn.addEventListener('click', function () {
-    var el = document.getElementById('mail');
-    var done = function () { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); };
-    var fallback = function () { var r = document.createRange(); r.selectNodeContents(el); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); };
-    try { navigator.clipboard.writeText(el.textContent).then(done, fallback); } catch (e) { fallback(); }
-  });
-})();
-</script>
+</footer>
+<script src="js/site.js"></script>
 </body>
 </html>
