@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fenêtre · Lab · Jad Berrada</title>
+<meta name="description" content="Prototype Lab : ton écran devient une fenêtre sur un petit univers 3D qui suit ta tête.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root {
+  --ink: #15172E; --muted: #5A5E7A; --accent: #E24A12; --accent-ink: #fff;
+  --glass: rgba(255,255,255,.82); --line: rgba(21,23,46,.10);
+  --f-display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --sat: env(safe-area-inset-top, 0px); --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px); --sal: env(safe-area-inset-left, 0px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #F4F5FA; color: var(--ink); font-family: var(--f-body); }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+.frame { position: fixed; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px var(--line), inset 0 0 48px rgba(21,23,46,.10); }
+.hud { position: fixed; top: calc(12px + var(--sat)); left: calc(12px + var(--sal)); right: calc(12px + var(--sar)); display: flex; justify-content: space-between; gap: 8px; pointer-events: none; z-index: 5; }
+.hud > *, .hud .right > * { pointer-events: auto; }
+.right { display: flex; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 999px; background: var(--glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); color: var(--ink); font: 700 14px/1 var(--f-body); text-decoration: none; white-space: nowrap; }
+a.chip:hover { background: #fff; }
+#count { font-family: var(--f-mono); font-weight: 500; }
+#count.bump { animation: bump .5s ease; }
+@keyframes bump { 40% { transform: scale(1.18); background: #FFE28A; } }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#overlay { position: fixed; inset: 0; display: grid; place-items: center; padding: calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal)); background: rgba(244,245,250,.35); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); z-index: 10; }
+#overlay[hidden] { display: none; }
+.card { width: min(440px, 100%); background: #fff; border-radius: 24px; padding: 28px 24px 22px; box-shadow: 0 20px 60px rgba(21,23,46,.18); }
+.eyebrow { font: 500 12px var(--f-mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+.card h1 { font: 800 44px/1 var(--f-display); margin: 6px 0 10px; letter-spacing: -.02em; }
+.card p { margin: 0 0 18px; font-size: 17px; line-height: 1.5; }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { flex: 1 1 160px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 700 16px var(--f-body); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.note { margin: 16px 0 0 !important; font-size: 13px !important; color: var(--muted); }
+.tip { margin: 6px 0 0 !important; font-size: 13px !important; color: var(--muted); }
+.toast { position: fixed; left: 0; right: 0; margin: 0 auto; width: fit-content; bottom: calc(18px + var(--sab)); max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 16px; background: var(--ink); color: #fff; font: 500 15px/1.4 var(--f-body); z-index: 8; box-shadow: 0 10px 30px rgba(21,23,46,.25); text-align: center; transition: opacity .3s, transform .3s; }
+.toast.off { opacity: 0; transform: translateY(10px); pointer-events: none; }
+#win { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; background: #fff; color: var(--ink); font-weight: 700; padding: 12px 12px 12px 20px; }
+#win button { min-height: 40px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; font: 700 15px var(--f-body); cursor: pointer; }
+#debug { position: fixed; left: calc(12px + var(--sal)); bottom: calc(12px + var(--sab)); margin: 0; padding: 10px 12px; border-radius: 12px; background: rgba(21,23,46,.85); color: #DDE2FF; font: 500 12px/1.5 var(--f-mono); z-index: 9; }
+#debug[hidden] { display: none; }
+#cam { position: fixed; width: 2px; height: 2px; opacity: 0; pointer-events: none; left: 0; top: 0; }
+@media (max-width: 420px) { .chip { height: 32px; padding: 0 11px; font-size: 13px; } .card h1 { font-size: 38px; } }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c" aria-label="Fenêtre sur un petit univers 3D"></canvas>
+<div class="frame"></div>
+
+<header class="hud">
+  <a class="chip" href="../../index.html#lab">← Portfolio</a>
+  <div class="right">
+    <span class="chip" id="mode" title="Mode de contrôle">Aperçu</span>
+    <span class="chip" id="count" aria-live="polite">★ 0/3</span>
+  </div>
+</header>
+
+<div id="overlay">
+  <div class="card" role="dialog" aria-labelledby="t">
+    <div class="eyebrow">Lab · Prototype</div>
+    <h1 id="t">Fenêtre</h1>
+    <p>Ton écran devient une fenêtre. Bouge la tête pour regarder à l'intérieur, et trouve les 3 étoiles cachées.</p>
+    <div class="btns">
+      <button class="btn primary" id="go-cam">Activer la caméra</button>
+      <button class="btn" id="go-free">Jouer sans caméra</button>
+    </div>
+    <p class="note">L'image de la caméra reste sur ton appareil : rien n'est envoyé.</p>
+    <p class="tip">Astuce : ferme un œil, l'effet est encore plus fort.</p>
+  </div>
+</div>
+
+<div id="msg" class="toast off" role="status" aria-live="polite"></div>
+<div id="win" class="toast off" role="status"><span>Bravo ! Tu as trouvé les 3 étoiles.</span><button id="replay">Rejouer</button></div>
+<pre id="debug" hidden></pre>
+<video id="cam" playsinline muted autoplay></video>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- constants & DOM ---------- */
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+const PX_MM = 0.2646;                       // 1 CSS px ≈ 0.2646 mm
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const $ = id => document.getElementById(id);
+const video = $('cam'), modeChip = $('mode'), countChip = $('count'), msgEl = $('msg'), winEl = $('win'), dbg = $('debug');
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+/* ---------- renderer / camera / lights ---------- */
+const renderer = new THREE.WebGLRenderer({ canvas: $('c'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xF4F5FA);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera();
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd9ccff, 1.6));
+const sun = new THREE.DirectionalLight(0xfff4e6, 1.9);
+sun.position.set(0.35, 1, 0.7);
+scene.add(sun);
+
+/* ---------- world state ---------- */
+let W, H, D, u, world = null;
+const eye0 = new THREE.Vector3(), eye = new THREE.Vector3(), target = new THREE.Vector3();
+let anims = [], stars = [], occluders = [];
+const found = [false, false, false];
+
+function gridTexture(color, w, h) {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = color; g.fillRect(0, 0, 64, 64);
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.fillRect(0, 0, 64, 2); g.fillRect(0, 0, 2, 64);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(w / 40, h / 40);
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+function haloTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,230,140,1)'); r.addColorStop(.4, 'rgba(255,200,60,.45)'); r.addColorStop(1, 'rgba(255,200,60,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function starGeometry(r) {
+  const s = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const a = Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.46 : r;
+    i ? s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : s.moveTo(Math.cos(a) * rr, Math.sin(a) * rr);
+  }
+  const g = new THREE.ExtrudeGeometry(s, { depth: r * 0.28, bevelEnabled: true, bevelThickness: r * 0.08, bevelSize: r * 0.07, bevelSegments: 1 });
+  g.center(); return g;
+}
+function disposeTree(root) {
+  const mats = new Set();
+  root.traverse(n => {
+    n.geometry?.dispose();
+    if (n.material) [].concat(n.material).forEach(m => mats.add(m));
+  });
+  mats.forEach(m => { m.map?.dispose(); m.dispose(); });
+}
+
+/* ---------- build the diorama (called on load + resize) ---------- */
+function build() {
+  if (world) { scene.remove(world); disposeTree(world); }
+  W = innerWidth * PX_MM; H = innerHeight * PX_MM;
+  D = Math.max(W, H) * 0.9; u = Math.min(W, H) / 10;
+  eye0.set(0, 0, Math.max(300, W * 1.6));
+  if (!eye.lengthSq()) eye.copy(eye0);
+  renderer.setSize(innerWidth, innerHeight);
+  world = new THREE.Group(); scene.add(world);
+  anims = []; stars = []; occluders = [];
+
+  const cache = new Map();
+  const M = (color, o = {}) => {
+    const k = color + JSON.stringify(o);
+    if (!cache.has(k)) cache.set(k, new THREE.MeshStandardMaterial({ color, roughness: 0.6, flatShading: true, ...o }));
+    return cache.get(k);
+  };
+  const add = (parent, geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent.add(m); return m; };
+  const ico = (r, d = 1) => new THREE.IcosahedronGeometry(r, d);
+
+  // Room: the screen is the open front face at z = 0
+  const wall = (w, h, color) => new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: gridTexture(color, w, h), roughness: 0.95 }));
+  const floor = wall(W, D, '#BDEFD8'); floor.rotation.x = -Math.PI / 2; floor.position.set(0, -H / 2, -D / 2);
+  const ceil = wall(W, D, '#C3E4FF'); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, H / 2, -D / 2);
+  const back = wall(W, H, '#FFD6BC'); back.position.z = -D;
+  const left = wall(D, H, '#DED0FF'); left.rotation.y = Math.PI / 2; left.position.set(-W / 2, 0, -D / 2);
+  const right = wall(D, H, '#DED0FF'); right.rotation.y = -Math.PI / 2; right.position.set(W / 2, 0, -D / 2);
+  world.add(floor, ceil, back, left, right);
+
+  // Island with toy house + tree
+  const island = new THREE.Group(); island.position.set(-0.04 * W, -H / 2, -0.72 * D); world.add(island);
+  add(island, new THREE.CylinderGeometry(2.1 * u, 2.4 * u, 0.5 * u, 14), M(0xFFE3A3), 0, 0.25 * u, 0);
+  const top = 0.5 * u;
+  add(island, new THREE.BoxGeometry(1.1 * u, 1.0 * u, 1.1 * u), M(0xFFF4E0), -0.6 * u, top + 0.5 * u, 0);
+  const roof = add(island, new THREE.ConeGeometry(0.95 * u, 0.8 * u, 4), M(0xFF8A7A), -0.6 * u, top + 1.4 * u, 0); roof.rotation.y = Math.PI / 4;
+  add(island, new THREE.BoxGeometry(0.32 * u, 0.5 * u, 0.06 * u), M(0x8E6CF0), -0.6 * u, top + 0.25 * u, 0.56 * u);
+  add(island, new THREE.BoxGeometry(0.26 * u, 0.26 * u, 0.06 * u), M(0x7CC8FF), -0.6 * u, top + 0.82 * u, 0.56 * u);
+  add(island, new THREE.CylinderGeometry(0.11 * u, 0.15 * u, 0.7 * u, 6), M(0xB98A5E), 0.95 * u, top + 0.35 * u, 0.2 * u);
+  add(island, ico(0.62 * u), M(0x7ED39B), 0.95 * u, top + 1.0 * u, 0.2 * u);
+
+  // Clouds
+  const makeCloud = (s = 1) => {
+    const g = new THREE.Group(), m = M(0xffffff, { roughness: 0.9 });
+    [[0, 0, 0, .7], [-.66, -.14, 0, .5], [.66, -.12, 0, .52], [.3, .36, 0, .5], [-.3, .3, .05, .45]]
+      .forEach(([x, y, z, r]) => add(g, ico(r * u * s), m, x * u * s, y * u * s, z * u * s));
+    return g;
+  };
+  [[-0.3 * W, 0.36 * H, -0.68 * D, 0.9], [-0.04 * W, 0.4 * H, -0.95 * D, 1.1]].forEach(([x, y, z, s], i) => {
+    const c = makeCloud(s); c.position.set(x, y, z); world.add(c);
+    anims.push((t, m) => { c.position.x = x + Math.sin(t * 0.25 + i * 2) * 0.6 * u * m; });
+  });
+
+  // Balloons (two of them float slightly IN FRONT of the screen)
+  const balloon = (color, r, x, y, z, ph) => {
+    const g = new THREE.Group(), mat = M(color, { roughness: 0.35 });
+    add(g, ico(r, 2), mat).scale.set(1, 1.15, 1);
+    add(g, new THREE.ConeGeometry(r * 0.18, r * 0.25, 6), mat, 0, -r * 1.22, 0);
+    add(g, new THREE.CylinderGeometry(r * 0.025, r * 0.025, r * 2.2, 4), M(0xffffff), 0, -r * 2.45, 0);
+    g.position.set(x, y, z); world.add(g);
+    anims.push((t, m) => { g.position.y = y + Math.sin(t * 0.9 + ph) * 0.18 * u * m; g.rotation.z = Math.sin(t * 0.7 + ph) * 0.08 * m; });
+  };
+  balloon(0xFF7A8A, 0.75 * u, -0.28 * W, 0.12 * H, -0.45 * D, 0);
+  balloon(0x6FC3FF, 0.7 * u, 0.32 * W, 0.16 * H, -0.62 * D, 1.3);
+  balloon(0xFFD45C, 0.65 * u, -0.12 * W, 0.24 * H, -0.86 * D, 2.6);
+  balloon(0xFF7A45, 0.5 * u, 0.06 * W, -0.06 * H, 1.3 * u, 3.9);   // pop-out
+  balloon(0xB48CFF, 0.42 * u, -0.08 * W, 0.08 * H, 1.0 * u, 5.1);  // pop-out
+
+  // Donut
+  const donut = new THREE.Group(); donut.position.set(0.27 * W, -0.04 * H, -0.55 * D); world.add(donut);
+  add(donut, new THREE.TorusGeometry(0.8 * u, 0.32 * u, 10, 20), M(0xF2C27E));
+  add(donut, new THREE.TorusGeometry(0.8 * u, 0.27 * u, 10, 20), M(0xFF9EC7), 0, 0, 0.12 * u);
+  donut.rotation.x = 0.35;
+  anims.push((t, m, s, dt) => { donut.rotation.y += dt * 0.6 * s; });
+
+  // Occluders (static) + the stars hidden behind them
+  const bush = new THREE.Group();
+  [[0, 0, 0, .62], [-.5, -.15, .1, .48], [.5, -.1, .05, .5], [0, .45, 0, .46], [.2, -.3, .3, .42]]
+    .forEach(([x, y, z, r]) => add(bush, ico(r * u), M(0x6CCB8A), x * u, y * u, z * u));
+  add(bush, new THREE.CylinderGeometry(0.52 * u, 0.38 * u, 0.55 * u, 8), M(0xE98A6A), 0, -0.72 * u, 0);
+  const rock = new THREE.Group();
+  add(rock, new THREE.DodecahedronGeometry(0.82 * u, 0), M(0xB8B0D8)).scale.set(1.25, 0.9, 1);
+  [[-.3, 0], [0, .12], [.3, 0]].forEach(([x, z]) => add(rock, new THREE.ConeGeometry(0.14 * u, 0.4 * u, 5), M(0x6CCB8A), x * u, 0.82 * u, z * u));
+  const cloudOcc = makeCloud(1.15);
+  const halo = haloTexture();
+  [[bush, -0.3 * W, -0.28 * H, -0.2 * D], [rock, 0.3 * W, -0.25 * H, -0.25 * D], [cloudOcc, 0.15 * W, 0.3 * H, -0.3 * D]]
+    .forEach(([occ, x, y, z], i) => {
+      occ.position.set(x, y, z); world.add(occ); occluders.push(occ);
+      const tt = (-0.8 * D - eye0.z) / (z - eye0.z);           // star = eye0 + (occ - eye0) * t, at z = -0.8D
+      const p = eye0.clone().add(occ.position.clone().sub(eye0).multiplyScalar(tt));
+      const g = new THREE.Group(); g.position.copy(p); world.add(g);
+      const mat = new THREE.MeshStandardMaterial({ color: 0xFFC83D, emissive: 0x6B4A00, roughness: 0.4, metalness: 0.25, flatShading: true });
+      const mesh = add(g, starGeometry(0.45 * u), mat);
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.3 }));
+      glow.scale.setScalar(2.4 * u); g.add(glow);
+      const st = { g, mesh, mat, glow, seen: 0, pop: found[i] ? 1 : -1 };
+      if (found[i]) markFound(st, true);
+      stars.push(st);
+    });
+  updateCount();
+}
+
+/* ---------- stars / game ---------- */
+function markFound(st, silent) {
+  st.mat.emissive.set(0xFFB000); st.mat.emissiveIntensity = 0.9;
+  st.glow.material.opacity = 1;
+  if (!silent) st.pop = 0;
+}
+function updateCount(bump) {
+  const n = found.filter(Boolean).length;
+  countChip.textContent = `★ ${n}/3`;
+  if (bump) { countChip.classList.remove('bump'); void countChip.offsetWidth; countChip.classList.add('bump'); }
+  return n;
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector3(), dir = new THREE.Vector3();
+function checkStars(dt) {
+  if (mode === 'demo') return;
+  stars.forEach((st, i) => {
+    if (found[i]) return;
+    ndc.copy(st.g.position).project(camera);
+    let vis = Math.abs(ndc.x) <= 1 && Math.abs(ndc.y) <= 1 && Math.abs(ndc.z) <= 1;
+    if (vis) {
+      dir.copy(st.g.position).sub(eye); const dist = dir.length();
+      ray.set(eye, dir.divideScalar(dist)); ray.far = dist;
+      vis = ray.intersectObjects(occluders, true).length === 0;
+    }
+    st.seen = vis ? st.seen + dt : 0;
+    if (st.seen > 0.25) {
+      found[i] = true; markFound(st);
+      if (updateCount(true) === 3) setTimeout(() => winEl.classList.remove('off'), 700);
+    }
+  });
+}
+$('replay').onclick = () => { found.fill(false); winEl.classList.add('off'); build(); };
+
+/* ---------- One Euro filter ---------- */
+class OneEuro {
+  constructor(minCutoff = 1, beta = 0.02, dCutoff = 1) { Object.assign(this, { minCutoff, beta, dCutoff }); this.reset(); }
+  reset() { this.x = null; this.dx = 0; this.t = 0; }
+  static a(cutoff, dt) { const tau = 1 / (2 * Math.PI * cutoff); return 1 / (1 + tau / dt); }
+  filter(v, t) {
+    if (this.x === null) { this.x = v; this.t = t; return v; }
+    const dt = Math.max(1e-3, t - this.t); this.t = t;
+    this.dx += OneEuro.a(this.dCutoff, dt) * ((v - this.x) / dt - this.dx);
+    this.x += OneEuro.a(this.minCutoff + this.beta * Math.abs(this.dx), dt) * (v - this.x);
+    return this.x;
+  }
+}
+const fx = new OneEuro(1.0, 0.02), fy = new OneEuro(1.0, 0.02), fz = new OneEuro(0.6, 0.01);
+
+/* ---------- input modes ---------- */
+let mode = 'demo', landmarker = null, lastVT = -1, lastFace = -1e9, recover = 0, msgTimer = 0;
+const MODE_LABEL = { demo: 'Aperçu', camera: 'Caméra', mouse: 'Souris', gyro: 'Gyroscope' };
+function setMode(m) { mode = m; modeChip.textContent = MODE_LABEL[m]; }
+function say(text, ms = 3500) {
+  msgEl.textContent = text; msgEl.classList.remove('off');
+  clearTimeout(msgTimer); if (ms) msgTimer = setTimeout(() => msgEl.classList.add('off'), ms);
+}
+
+async function loadLandmarker() {
+  const { FaceLandmarker, FilesetResolver } = await import(`${MP}/vision_bundle.mjs`);
+  const files = await FilesetResolver.forVisionTasks(`${MP}/wasm`);
+  const opts = delegate => ({ baseOptions: { modelAssetPath: MODEL, delegate }, runningMode: 'VIDEO', numFaces: 1 });
+  try { return await FaceLandmarker.createFromOptions(files, opts('GPU')); }
+  catch { return await FaceLandmarker.createFromOptions(files, opts('CPU')); }
+}
+
+async function startCamera() {
+  setMode('camera');
+  say('Chargement du suivi de tête…', 0);
+  const lmP = loadLandmarker(); lmP.catch(() => {});
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 }, audio: false });
+    video.srcObject = stream; await video.play();
+  } catch { return startFallback(false, 'Caméra indisponible ou refusée.'); }
+  try { landmarker = await lmP; }
+  catch { stream.getTracks().forEach(t => t.stop()); return startFallback(false, 'Le suivi de tête n’a pas pu se charger.'); }
+  say('Suivi actif : bouge la tête !');
+}
+
+function headFromLandmarks(f) {
+  const vw = video.videoWidth, vh = video.videoHeight;
+  let a = f[468], b = f[473], span = 63;                    // iris centres, ~63 mm apart
+  if (!a || !b) { a = f[33]; b = f[263]; span = 90; }       // outer eye corners, ~90 mm apart
+  const ipdPx = Math.hypot((a.x - b.x) * vw, (a.y - b.y) * vh);
+  const fPx = (vw / 2) / Math.tan(Math.PI / 6);             // hfov 60°
+  const Z = clamp(fPx * span / ipdPx, 150, 1500);
+  const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+  return { x: -(mx - 0.5) * vw * Z / fPx, y: -(my - 0.5) * vh * Z / fPx + H / 2, z: Z };
+}
+
+function trackFrame(now, dt) {
+  if (landmarker && video.readyState >= 2 && video.currentTime !== lastVT) {
+    lastVT = video.currentTime;
+    const face = landmarker.detectForVideo(video, now).faceLandmarks?.[0];
+    if (face) {
+      const h = headFromLandmarks(face), ts = now / 1000;
+      if (now - lastFace > 1000) { fx.reset(); fy.reset(); fz.reset(); recover = 0.5; }
+      lastFace = now;
+      target.set(fx.filter(h.x, ts), fy.filter(h.y, ts), fz.filter(h.z, ts));
+    }
+  }
+  if (now - lastFace > 1000) eye.lerp(eye0, 1 - Math.exp(-dt * 2.5));
+  else if (recover > 0) { recover -= dt; eye.lerp(target, 1 - Math.exp(-dt * 10)); }
+  else eye.copy(target);
+}
+
+// Pointer (mouse / touch-drag)
+function startMouse(note) {
+  setMode('mouse'); target.set(0, 0, eye0.z);
+  say((note ? note + ' ' : '') + (matchMedia('(pointer: coarse)').matches ? 'Glisse le doigt pour regarder dans la fenêtre.' : 'Bouge la souris pour regarder dans la fenêtre.'), 4500);
+}
+addEventListener('pointermove', e => {
+  if (mode !== 'mouse') return;
+  target.x = (e.clientX / innerWidth * 2 - 1) * 0.6 * W;
+  target.y = -(e.clientY / innerHeight * 2 - 1) * 0.6 * H;
+});
+document.addEventListener('pointerleave', () => { if (mode === 'mouse') target.set(0, 0, eye0.z); });
+
+// Gyroscope
+let gyroBase = null, gotGyro = false;
+function onOrient(e) {
+  if (e.gamma == null || e.beta == null) return;
+  gotGyro = true;
+  const ang = screen.orientation?.angle ?? window.orientation ?? 0;
+  const [h, v] = ang === 90 ? [e.beta, -e.gamma] : (ang === 270 || ang === -90) ? [-e.beta, e.gamma] : ang === 180 ? [-e.gamma, -e.beta] : [e.gamma, e.beta];
+  if (!gyroBase) gyroBase = { h, v };
+  gyroBase.h += (h - gyroBase.h) * 0.004; gyroBase.v += (v - gyroBase.v) * 0.004;   // slow auto re-centre
+  if (mode !== 'gyro') return;
+  target.x = -clamp((h - gyroBase.h) / 25, -1, 1) * 0.6 * W;
+  target.y = -clamp((v - gyroBase.v) / 25, -1, 1) * 0.6 * H;
+}
+function startGyro(note) {
+  setMode('gyro'); target.set(0, 0, eye0.z); gyroBase = null;
+  addEventListener('deviceorientation', onOrient);
+  say((note ? note + ' ' : '') + 'Incline ton téléphone pour regarder dans la fenêtre.', 4500);
+  setTimeout(() => { if (!gotGyro && mode === 'gyro') { removeEventListener('deviceorientation', onOrient); startMouse('Gyroscope muet.'); } }, 1500);
+}
+function startFallback(fromClick, note) {
+  const touchGyro = matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window;
+  if (!touchGyro) return startMouse(note);
+  if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+    if (!fromClick) return startMouse(note);                // iOS needs a user gesture
+    DeviceOrientationEvent.requestPermission()               // called synchronously inside the click
+      .then(r => r === 'granted' ? startGyro(note) : startMouse(note))
+      .catch(() => startMouse(note));
+    return;
+  }
+  startGyro(note);
+}
+
+$('go-cam').onclick = () => { $('overlay').hidden = true; startCamera(); };
+$('go-free').onclick = () => { $('overlay').hidden = true; startFallback(true); };
+addEventListener('keydown', e => { if (e.key === 'd' || e.key === 'D') dbg.hidden = !dbg.hidden; });
+
+/* ---------- off-axis projection ---------- */
+function applyCamera() {
+  camera.position.copy(eye); camera.quaternion.identity(); camera.updateMatrixWorld();
+  const n = 10, s = n / eye.z;
+  camera.projectionMatrix.makePerspective((-W / 2 - eye.x) * s, (W / 2 - eye.x) * s, (H / 2 - eye.y) * s, (-H / 2 - eye.y) * s, n, 20000);
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+
+/* ---------- loop ---------- */
+let last = performance.now(), t = 0, fpsN = 0, fpsT = 0, fps = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+  if (mode === 'demo') { target.set(Math.sin(t * 0.6) * 0.15 * W, Math.sin(t * 0.9) * 0.08 * H, eye0.z); eye.lerp(target, 1 - Math.exp(-dt * 4)); }
+  else if (mode === 'camera') trackFrame(now, dt);
+  else { target.z = eye0.z; eye.lerp(target, 1 - Math.exp(-dt * 8)); }
+  eye.z = Math.max(eye.z, 50);
+  applyCamera();
+
+  const m = reduceMQ.matches ? 0 : 1, s = reduceMQ.matches ? 0.2 : 1;
+  anims.forEach(f => f(t, m, s, dt));
+  stars.forEach((st, i) => {
+    st.g.rotation.y += dt * (found[i] ? 2.6 : 1.1) * s;
+    if (st.pop >= 0 && st.pop < 1) {
+      st.pop = Math.min(1, st.pop + dt / 0.6);
+      st.g.scale.setScalar(1 + 0.25 * st.pop + 0.7 * Math.sin(Math.PI * st.pop));
+    } else if (st.pop >= 1) st.g.scale.setScalar(1.25);
+  });
+  checkStars(dt);
+  renderer.render(scene, camera);
+
+  fpsN++; fpsT += dt;
+  if (fpsT >= 0.5) { fps = Math.round(fpsN / fpsT); fpsN = 0; fpsT = 0; }
+  if (!dbg.hidden) dbg.textContent = `œil x ${eye.x.toFixed(0)} mm\n     y ${eye.y.toFixed(0)} mm\n     z ${eye.z.toFixed(0)} mm\nfps   ${fps}\nmode  ${MODE_LABEL[mode]}\nécran ${W.toFixed(0)}×${H.toFixed(0)} mm`;
+  requestAnimationFrame(frame);
+}
+
+let rt = 0;
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); clearTimeout(rt); rt = setTimeout(build, 150); });
+build();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
