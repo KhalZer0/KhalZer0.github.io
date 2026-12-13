@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>jadBgames · Jad Berrada, Senior Game Designer</title>
 <meta name="description" content="Jad Berrada, senior game designer, mobile F2P: new and live casual games, monetization, live ops, prototyping with AI agents.">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#050506">
 <meta name="claude:search" content="Portfolio site of a senior mobile game designer, black-on-black textured style with serif titles and paper-white sections. Visitors watch looping gameplay of casual mobile games, browse services and work pages, and find contact links. A game designer showcase and resume site.">
 <link rel="artifact-thumbnail" href="images/hero/tricky-tracks.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@500;700;900&display=swap">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@300,301,400,401,700,701&f[]=switzer@400,500,600,700&display=swap">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -19,22 +19,22 @@
     <a class="brand" href="index.html" aria-label="jadBgames, home">jad<b>B</b>games</a>
     <ul class="menu">
       <li><a href="index.html" aria-current="page">Home</a></li>
-      <li class="has-sub"><a href="services/index.html">Services</a><ul class="sub"><li><a href="services/game-level-design/index.html">Game & Level Design</a></li><li><a href="services/system-economy-design/index.html">System & Economy Design</a></li><li><a href="services/ui-ux-design/index.html">UI & UX Design</a></li></ul></li>
-      <li class="has-sub"><a href="work/index.html">Work</a><ul class="sub"><li><a href="work/casual-games/index.html">Casual Games</a></li><li><a href="work/vr/index.html">Virtual Reality</a></li><li><a href="work/advergame/index.html">Advergames</a></li><li><a href="work/personal-projects/index.html">Personal Projects</a></li></ul></li>
+      <li class="has-sub"><a href="services/index.html">Services</a><ul class="sub"><li><a href="services/index.html#game-level-design">Game & Level Design</a></li><li><a href="services/index.html#system-economy-design">System & Economy Design</a></li><li><a href="services/index.html#ui-ux-design">UI & UX Design</a></li></ul></li>
+      <li class="has-sub"><a href="work/index.html">Work</a><ul class="sub"><li><a href="work/index.html#casual-games">Casual Games</a></li><li><a href="work/index.html#vr">Virtual Reality</a></li><li><a href="work/index.html#advergames">Advergames</a></li><li><a href="work/index.html#personal-projects">Personal Projects</a></li></ul></li>
       <li><a href="contact/index.html">Contact</a></li>
       <li class="cv"><a href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV</a></li>
     </ul>
     <details class="mnav"><summary>Menu</summary><nav aria-label="Mobile">
       <a href="index.html">Home</a>
       <a href="services/index.html">Services</a>
-      <a class="indent" href="services/game-level-design/index.html">Game & Level Design</a>
-      <a class="indent" href="services/system-economy-design/index.html">System & Economy Design</a>
-      <a class="indent" href="services/ui-ux-design/index.html">UI & UX Design</a>
+      <a class="indent" href="services/index.html#game-level-design">Game & Level Design</a>
+      <a class="indent" href="services/index.html#system-economy-design">System & Economy Design</a>
+      <a class="indent" href="services/index.html#ui-ux-design">UI & UX Design</a>
       <a href="work/index.html">Work</a>
-      <a class="indent" href="work/casual-games/index.html">Casual Games</a>
-      <a class="indent" href="work/vr/index.html">Virtual Reality</a>
-      <a class="indent" href="work/advergame/index.html">Advergames</a>
-      <a class="indent" href="work/personal-projects/index.html">Personal Projects</a>
+      <a class="indent" href="work/index.html#casual-games">Casual Games</a>
+      <a class="indent" href="work/index.html#vr">Virtual Reality</a>
+      <a class="indent" href="work/index.html#advergames">Advergames</a>
+      <a class="indent" href="work/index.html#personal-projects">Personal Projects</a>
       <a href="contact/index.html">Contact</a>
       <a href="cv/Jad_Berrada_CV_EN.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </nav></details>
@@ -42,16 +42,20 @@
 </header>
 <main>
 <section class="hero">
-  <div>
-    <div class="boxed"><h1>Senior Game Designer<span>Specialized in Mobile Games</span></h1></div>
-    <p class="tags">Game Design · System Design · Economy Design · Level Design · UI/UX</p>
+  <div class="oil" aria-hidden="true"><canvas id="oil"></canvas></div>
+  <div class="wrap hero-in">
+    <p class="eyebrow">Jad Berrada</p>
+    <h1>Senior <em>Game</em><br>Designer<span>Specialized in mobile games</span></h1>
+    <div class="hero-foot">
+      <p class="tags">Game Design · System Design · Economy Design · Level Design · UI/UX</p>
+      <a class="down" href="#playing">Now playing</a>
+    </div>
   </div>
-  <a class="down" href="#playing" aria-label="Scroll down"></a>
 </section>
 
 <section class="playing" id="playing">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Now playing</p><h2>Five of my games</h2></div>
+    <div class="head"><p class="eyebrow">Now playing</p><h2>Five of my <em>games</em></h2></div>
     <ul class="screens" aria-label="Five of my games, playing">
       <li><figure>
         <div class="screen"><video data-play src="images/hero/mahjong.mp4" poster="images/hero/mahjong.jpg" muted loop playsinline preload="metadata" width="360" height="780" aria-label="Mahjong Wonder gameplay: matching tiles on a sunset board"></video></div>
@@ -79,40 +83,73 @@
 
 <section class="split light">
   <div class="txt">
-    <h2>Double proficiency in design and business</h2>
+    <h2>Double proficiency in <em>design</em> and <em>business</em></h2>
     <p class="lead">Game/Level Design · System Design · Economy Design · UI/UX</p>
     <p>I design the fun and the business model together: monetization, live ops, new games.</p>
     <a class="btn fill block" href="services/index.html">Check Services</a>
   </div>
-  <div class="pic"><img src="images/brand/desk.jpg" alt="Black and white illustration: a designer at a desk with two screens of game systems" loading="lazy"></div>
+  <div class="pic collage" aria-label="Design and business work: level design, balancing, monetization, UA ads">
+    <figure class="c-design"><img src="images/local/tricky-tracks/play-1.jpg" alt="Tricky Tracks level 17" loading="lazy"><figcaption>Level design</figcaption></figure>
+    <figure class="c-design"><img src="images/games/merge-royale/shot-1.jpg" alt="Merge Royale battle with merged units" loading="lazy"><figcaption>Balancing</figcaption></figure>
+    <figure class="c-biz"><img src="images/more/word-search-wheel.jpg" alt="Word Search Quest Lucky Wheel" loading="lazy"><figcaption>Monetization</figcaption></figure>
+    <figure class="c-biz"><img src="images/more/mahjong-ads.jpg" alt="Mahjong Wonder UA ad" loading="lazy"><figcaption>UA ads</figcaption></figure>
+    <span class="x" aria-hidden="true">Design <i>×</i> Business</span>
+  </div>
 </section>
 
 <section class="split rev dark">
   <div class="txt">
-    <h2>Over 30 projects delivered</h2>
-    <p class="lead">Casual Games · VR Experiences · Advergames</p>
+    <h2><em>Broad</em> game design experience</h2>
+    <p class="lead">Casual · Hybrid casual · Hypercasual · Trivia · VR · Advergames</p>
     <div class="stats">
-      <div class="stat"><b>+30%</b><span>revenue on Bubble Shooter Rainbow</span></div>
-      <div class="stat"><b>53%</b><span>D1 retention on Merge Royale</span></div>
-      <div class="stat"><b>+20%</b><span>portfolio revenue from live updates</span></div>
-      <div class="stat"><b>348</b><span>levels shipped on Tricky Tracks</span></div>
+      <div class="stat"><b>30+</b><span>games shipped</span></div>
+      <div class="stat"><b>+20%</b><span>revenue on live games</span></div>
+      <div class="stat"><b>7</b><span>years in game design</span></div>
+      <div class="stat"><b>4</b><span>studios: 52 Entertainment, MWM, Homa, Persistant</span></div>
     </div>
     <a class="btn fill block" href="work/index.html">Check Portfolio</a>
   </div>
-  <div class="pic"><img src="images/brand/devices.jpg" alt="Black and white illustration: phone, game designer screen and VR headset" loading="lazy"></div>
+  <div class="pic mosaic" aria-label="Icons of games I worked on">
+    <img src="images/games/tricky-tracks/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/bubble-shooter-rainbow/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/merge-royale/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/mahjong-wonder/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/word-search-quest/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/dominoes/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/boxing-fighters/icon.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/one-army-man.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/shoot-and-survive.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/robber-master.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/stack-your-blobs.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/tiny-trains.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/gun-and-climb.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/epic-music-battle.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/pixel-guesser.jpg" alt="" loading="lazy" width="120" height="120">
+    <img src="images/games/icons/dash-royale.jpg" alt="" loading="lazy" width="120" height="120">
+  </div>
 </section>
 
 <section class="split light">
   <div class="txt">
-    <h2>About me</h2>
-    <p>Companies I worked for: 52 Entertainment · MWM · Homa Games · Persistant Studios.</p>
+    <h2>About <em>me</em></h2>
     <p>Double proficiency in design and business: Master's in Creative Industries Management and Master's in Interactive Design.</p>
     <div class="stack">
       <a class="btn fill block" href="contact/index.html">More to know</a>
       <a class="btn block" href="mailto:jadberrada8@gmail.com?subject=Meeting">Book a meeting</a>
     </div>
   </div>
-  <div class="pic"><img src="images/brand/meeting.jpg" alt="Black and white illustration: a presenter in front of a team in a meeting room" loading="lazy"></div>
+  <div class="pic fiche">
+    <div>
+      <p class="eyebrow">Companies I worked for</p>
+      <ol>
+        <li>52 Entertainment</li>
+        <li>MWM</li>
+        <li>Homa Games</li>
+        <li>Persistant Studios</li>
+      </ol>
+    </div>
+    <p class="sign"><span>Design × Business</span><span class="brand" aria-hidden="true">jad<b>B</b>games</span></p>
+  </div>
 </section>
 
 <section class="logos" aria-label="Studios and clients">
